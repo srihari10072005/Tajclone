@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taj Hotels - Luxury Hotels & Resorts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --gold: #b4975a;
+            --dark-gold: #9a7d48;
+            --black: #000;
+            --dark-gray: #333;
+            --light-gray: #f5f5f5;
+            --white: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--black);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: normal;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-gold);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--white);
+            color: var(--white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+        }
+        
+        .logo {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--black);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            position: relative;
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: var(--black);
+            font-size: 16px;
+            padding: 10px 0;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold);
+        }
+        
+        .nav-utils {
+            display: flex;
+            align-items: center;
+        }
+        
+        .util-icon {
+            color: var(--black);
+            font-size: 18px;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .util-icon:hover {
+            color: var(--gold);
+        }
+        
+        .book-btn {
+            margin-left: 20px;
+        }
+        
+        /* Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mega-menu-column h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--black);
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 10px;
+        }
+        
+        .mega-menu-links {
+            list-style: none;
+        }
+        
+        .mega-menu-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--dark-gray);
+            transition: color 0.3s ease;
+        }
+        
+        .mega-menu-link:hover {
+            color: var(--gold);
+        }
+        
+        /* Mobile Navigation */
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            color: var(--black);
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            z-index: 1001;
+            padding: 60px 30px;
+            overflow-y: auto;
+            transition: right 0.3s ease;
+        }
+        
+        .mobile-nav.open {
+            right: 0;
+        }
+        
+        .mobile-nav-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .mobile-nav-item {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 15px 0;
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+        
+        .mobile-submenu-toggle {
+            float: right;
+            padding: 15px 0;
+            cursor: pointer;
+        }
+        
+        .mobile-submenu {
+            list-style: none;
+            padding-left: 20px;
+            display: none;
+        }
+        
+        .mobile-submenu.open {
+            display: block;
+        }
+        
+        .mobile-submenu-item {
+            padding: 10px 0;
+        }
+        
+        .mobile-book-btn {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--gold);
+            color: var(--white);
+            text-align: center;
+            font-weight: bold;
+            z-index: 1002;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero-title {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 60px;
+  white-space: nowrap;
+  font-family: 'Playfair Display', serif;
+
+  /* Gold gradient text */
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+        
+        /* Grid Styles */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .card {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--white);
+        }
+        
+        .card-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .card-desc {
+            margin-bottom: 20px;
+        }
+        
+        /* Two Column Grid */
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        /* Three Column Grid */
+        .three-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+        
+        /* Four Column Grid */
+        .four-column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        /* Brand Cards */
+        .brand-card {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .brand-logo {
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .brand-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        
+        .about-content {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background-color: var(--gold);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+            padding: 0 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background-color: var(--gold);
+            border-radius: 50%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gold);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            padding: 8px 0;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            color: var(--white);
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gold);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .newsletter-btn {
+            padding: 0 20px;
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            margin: 0 20px;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .footer-bottom-link {
+            padding: 0 15px;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-bottom-link:hover {
+            color: var(--gold);
+        }
+        
+        .copyright {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .card-title{
+            font-weight: bold;
+        }
+        .card-content{
+            font-weight: lighter;
+        }
+        .form-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .form-submit:hover {
+            background-color: var(--dark-gold);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .two-column-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-bottom-link {
+                padding: 5px 0;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .card {
+                height: 300px;
+            }
+            
+            .card-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="navbar">
+                      <a href="#" class="logo" data-page="home">
+  <img src="images/logo.png" alt="Taj Hotels Logo">
+</a>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="hotels">Hotels</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-column">
+                            <h4>EXPERIENCES</h4>
+                            <ul class="mega-menu-links">
+                                <li><a href="#" class="mega-menu-link">Perfect Staycations</a></li>
+                                <li><a href="#" class="mega-menu-link">Suite Surprises</a></li>
+                                <li><a href="#" class="mega-menu-link">Carecations</a></li>
+                                <li><a href="#" class="mega-menu-link">Innergise</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>DESTINATIONS</h4>
+                            <ul class="mega-menu-links">
+                                <li><a href="#" class="mega-menu-link">Goa</a></li>
+                                <li><a href="#" class="mega-menu-link">Kerala</a></li>
+                                <li><a href="#" class="mega-menu-link">Rajasthan</a></li>
+                                <li><a href="#" class="mega-menu-link">Himachal</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>LUXURY COLLECTIONS</h4>
+                            <ul class="mega-menu-links">
+                                <li><a href="#" class="mega-menu-link">Palaces</a></li>
+                                <li><a href="#" class="mega-menu-link">Resorts & Spas</a></li>
+                                <li><a href="#" class="mega-menu-link">Business Hotels</a></li>
+                                <li><a href="#" class="mega-menu-link">Wildlife Lodges</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="destinations">Destinations</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="dining">Dining</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="weddings">Weddings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="offers">Offers</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="taj-holidays">Taj Holidays</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="our-brands">Our Brands</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="about-us">About Us</a>
+                </li>
+            </ul>
+            
+            <div class="nav-utils">
+                <i class="fas fa-search util-icon" id="search-toggle"></i>
+                <i class="fas fa-user util-icon" id="login-toggle"></i>
+                <a href="#" class="btn book-btn">BOOK A STAY</a>
+            </div>
+            
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <i class="fas fa-times mobile-nav-close" id="mobile-nav-close"></i>
+        
+        <ul class="mobile-nav-links">
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="hotels">Hotels</a>
+                <i class="fas fa-chevron-down mobile-submenu-toggle"></i>
+                <ul class="mobile-submenu">
+                    <li class="mobile-submenu-item"><a href="#">Perfect Staycations</a></li>
+                    <li class="mobile-submenu-item"><a href="#">Suite Surprises</a></li>
+                    <li class="mobile-submenu-item"><a href="#">Carecations</a></li>
+                    <li class="mobile-submenu-item"><a href="#">Innergise</a></li>
+                </ul>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="destinations">Destinations</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="dining">Dining</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="weddings">Weddings</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="offers">Offers</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="taj-holidays">Taj Holidays</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="our-brands">Our Brands</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#" class="mobile-nav-link" data-page="about-us">About Us</a>
+            </li>
+        </ul>
+        
+        <a href="#" class="mobile-book-btn">BOOK A STAY</a>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero" style="background-image: linear-gradient(rgba(28, 62, 212, 0.575), rgba(0, 0, 0, 0.3)), url('images/home.jpg');">
+            <div class="hero-content">
+               <h1 class="hero-title">INDIA'S PRIDE,<br>WORLD'S STRONGEST</h1>
+                <p class="hero-subtitle">Experience unparalleled luxury and timeless hospitality</p>
+                <a href="#" class="btn btn-outline">EXPLORE OUR HOTELS</a>
+            </div>
+        </section>
+        
+        <!-- Offers Section -->
+        <section class="section">
+            <h2 class="section-title">Exclusive Offers</h2>
+            
+            <div class="offers-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Suite Surprises" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Suite Surprises</h3>
+                        <p class="card-desc">Enjoy complimentary upgrades and special amenities</p>
+                        <a href="#" class="btn">MORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=925&q=80" alt="Stay Longer" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Stay Longer</h3>
+                        <p class="card-desc">Special benefits for extended stays</p>
+                        <a href="#" class="btn">MORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="New Beginnings" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">New Beginnings</h3>
+                        <p class="card-desc">Celebrate life's special moments with us</p>
+                        <a href="#" class="btn">MORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experiences Section -->
+        <section class="section">
+            <h2 class="section-title">Curated Experiences</h2>
+            
+            <div class="three-column-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=830&q=80" alt="Exclusively for You" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Exclusively for You</h3>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1586016413664-864c0dd76f53?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="India with Taj" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">India with Taj</h3>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="images/tajh2.avif" alt="Taj Holidays" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Taj Holidays</h3>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Explore Section -->
+        <section class="section">
+            <h2 class="section-title">Explore More</h2>
+            
+            <div class="two-column-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Idyllic Resorts" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Idyllic Resorts</h3>
+                        <a href="#" class="btn">DISCOVER</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="images/tajsafari.jpeg" alt="Enchanting Safaris" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Enchanting Safaris</h3>
+                        <a href="#" class="btn">DISCOVER</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Dining Section -->
+        <section class="section" style="background-color: var(--light-gray);">
+            <div class="container">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <h2 class="section-title">Signature Dining</h2>
+                    <p style="font-size: 18px; margin-bottom: 40px;">Experience culinary excellence at our award-winning restaurants, where our master chefs create unforgettable gastronomic journeys with the finest ingredients and innovative techniques.</p>
+                    <a href="#" class="btn" data-page="dining">EXPLORE DINING</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Hotels Page -->
+    <div id="hotels" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/hotelsmain.jpg');">
+            <div class="hero-content">
+                <h1 class="hero-title">Luxury Hotels & Resorts</h1>
+                <p class="hero-subtitle">Experience the finest hospitality at our exquisite properties</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Hotel Experiences</h2>
+            
+            <div class="offers-grid">
+                <div class="card">
+                    <img src="/images/img1.avif" alt="Perfect Staycations" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">St. James' Court, A Taj Hotel</h3>
+                        <p class="card-desc">Immerse in London's history and style at St. James' Court, a Taj Hotel, offering a blend of Victorian grandeur and contemporary luxury.</p>
+                        <a href="#" class="btn">KNOW MORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="/images/img2.avif" alt="Suite Surprises" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">The Pierre, A Taj Hotel, New York</h3>
+                        <p class="card-desc">Experience timeless elegance at The Pierre, where Taj's hospitality meets New York's luxury, offering sophistication and classic charm</p>
+                        <a href="#" class="btn">KNOW MORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="/images/img3.avif" alt="Carecations" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Taj Lands End, Mumbai</h3>
+                        <p class="card-desc">Indulge in experiences overlooking the Arabian Sea, where warm hospitality meets stunning views and culinary delights, perfect for both leisure and business travelers.</p>
+                        <a href="#" class="btn">KNOW MORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Destinations Page -->
+    <div id="destinations" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(15, 190, 243, 0.486), rgba(5, 24, 131, 0.356)), url('/images/destinations.webp');">
+            <div class="hero-content">
+                <h1 class="hero-title">Incredible Destinations</h1>
+                <p class="hero-subtitle">Discover the world with Taj Hotels</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Popular Destinations</h2>
+            
+            <div class="three-column-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Agra" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Agra</h3>
+                        <p class="card-desc">Home to the iconic Taj Mahal</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=925&q=80" alt="Goa" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Goa</h3>
+                        <p class="card-desc">Pristine beaches and Portuguese heritage</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="/images/kerala.webp" alt="Kerala" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Kerala</h3>
+                        <p class="card-desc">Serene backwaters and lush greenery</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Dining Page -->
+    <div id="dining" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/diningmain.webp');">
+            <div class="hero-content">
+                <h1 class="hero-title">Signature Dining</h1>
+                <p class="hero-subtitle">Exquisite culinary experiences</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Legendary Restaurants</h2>
+            
+            <div class="offers-grid">
+                <div class="card">
+                    <img src="images/dimg1.avif" alt="Masala Bay" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">MACHAN</h3>
+                        <p class="card-desc">Presenting a delightful blend of earthy simplicity and urban sophistication, Machan invites its guests to enjoy a diverse bill of fare in the joyful environment of a forest. The décor, the menu and even the rituals revolve around a single concept- the raw, unspoilt natural beauty of a forest dense with fauna.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="/images/dimg2.avif" alt="Varq" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">LOYA</h3>
+                        <p class="card-desc">LOYA takes its diners on a gastronomic journey through North India’s diverse landscape, blending flavours from the Himalayan foothills, Punjab’s flat terrains and Kashmir’s snow-capped peaks. With its vibrant ambiance, accompanied by spirited folk music, Loya creates an energetic, nostalgic yet contemporary dining experience, proudly showcasing timeless techniques and heirloom ingredients.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="/images/dimg3.avif" alt="Wasabi" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">GOLDEN DRAGON</h3>
+                        <p class="card-desc">From its first location at The Taj Mahal Palace, Mumbai, Golden Dragon has introduced guests to rarefied, divine experiences that are unparalleled. Known for its talented chefs and exotic Sichuan and Cantonese preparations, Golden Dragon presents piquant delicacies crafted using authentic ingredients and culinary traditions, in a stunning environment.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Weddings Page -->
+    <div id="weddings" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/webmain.jpg');">
+            <div class="hero-content">
+                <h1 class="hero-title">Timeless Weddings</h1>
+                <p class="hero-subtitle">Celebrate your special day in grandeur</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Wedding Venues</h2>
+            
+            <div class="two-column-grid">
+                <div class="card">
+                    <img src="/images/wed1.avif" alt="Palace Weddings" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">ROYAL PALACE WEDDINGS</h3>
+                        <p class="card-desc">Create your unique love story with the backdrop of grand architecture, royal traditions and rich heritage of our authentic, grand palaces.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="/images/wed2.avif" alt="Beach Weddings" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">VOWS ON THE BEACH</h3>
+                        <p class="card-desc">Let the pristine sands, azure waters, breath-taking sunsets and our immaculate hospitality be the perfect companion for your dream weddings</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Other pages would follow similar structure -->
+    <!-- Offers Page -->
+    <div id="offers" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/offermain.webp');">
+            <div class="hero-content">
+                <h1 class="hero-title">Offers & Promotions</h1>
+                <p class="hero-subtitle">Exclusive deals for unforgettable experiences</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Current Offers</h2>
+            
+            <div class="offers-grid">
+                <div class="card">
+                    <img src="images/offer1.webp" alt="Summer Escape" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Limited Period Escapes</h3>
+                        <p class="card-desc">Wake up to a magical sunrise under clear skies, unwind in the embrace of nature, or rediscover romance in the charming bylanes of a metropolis. Discover unforgettable experiences with the Limited Period Escapes Offer</p>
+                        <a href="#" class="btn">VIEW OFFER</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="images/offer2.webp" alt="Dining Discount" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Suite Surprises - Member Only</h3>
+                        <p class="card-desc">Indulge in a stay that goes beyond the ordinary and experience enhanced comfort, added space, thoughtful touches and unparalleled extravagance with our special package for suites</p>
+                        <a href="#" class="btn">VIEW OFFER</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="images/offer3.webp" alt="Weekend Getaway" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">New Beginnings</h3>
+                        <p class="card-desc">Indulge the explorer in you and set out to discover our newest hotels and novel experiences. Enjoy exclusive 20% savings on breakfast-inclusive rates and celebrate new beginnings with us</p>
+                        <a href="#" class="btn">VIEW OFFER</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Taj Holidays Page -->
+    <div id="taj-holidays" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/holimain.webp');">
+            <div class="hero-content">
+                <h1 class="hero-title">Taj Holidays</h1>
+                <p class="hero-subtitle">Curated experiences for memorable vacations</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Holiday Experiences</h2>
+            
+            <div class="three-column-grid">
+                <div class="card">
+                    <img src="images/tajh1.avif" alt="Family Getaways" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">WILDLIFE ESCAPES</h3>
+                        <p class="card-desc">Enjoy the untamed beauty of nature with Taj Holidays. Journey into the heart of the wild, forging unforgettable connections with the animal kingdom. Discover wildlife retreats nestled in pristine landscapes, where lush jungles, rolling plains, and untamed wilderness await, becoming your playground of adventure and wonder.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="images/tajh2.avif" alt="Romantic Hideaways" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">FAMILY GETAWAYS</h3>
+                        <p class="card-desc">Build sandcastles on pristine beaches, share laughter over a delectable meal and create memories that will be treasured for a lifetime. Let the warmth of Taj Holidays embrace your family, fostering love, laughter and an unparalleled sense of togetherness.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="images/tajh3.avif" alt="Wildlife Escapes" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">INTERNATIONAL GETAWAYS</h3>
+                        <p class="card-desc">Discover vibrant cultures and traditions worldwide with Taj Holidays. From pristine beaches to architectural marvels, buzzing cities to hidden gems, each getaway promises a unique experience.</p>
+                        <a href="#" class="btn">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Our Brands Page -->
+    <div id="our-brands" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(65, 248, 233, 0.39)), url('/images/brands.jpg');">
+            <div class="hero-content">
+                <h1 class="hero-title">Our Brands</h1>
+                <p class="hero-subtitle">A portfolio of distinctive hospitality brands</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">IHCL Brands</h2>
+            
+            <div class="four-column-grid">
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="brand-title">Taj</h3>
+                    <p>Luxury hotels offering authentic experiences</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">EXPLORE</a>
+                </div>
+                
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="brand-title">SeleQtions</h3>
+                    <p>A curated collection of hotels</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">EXPLORE</a>
+                </div>
+                
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="brand-title">Vivanta</h3>
+                    <p>Upscale hotels for business and leisure</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">EXPLORE</a>
+                </div>
+                
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="brand-title">Ginger</h3>
+                    <p>Lean luxe hotels for the value-conscious traveler</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">EXPLORE</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- About Us Page -->
+    <div id="about-us" class="page">
+        <section class="hero" style="background-image: linear-gradient(rgba(204, 63, 63, 0.473), rgba(0, 0, 0, 0.3)), url('/images/aboutus.avif');">
+            <div class="hero-content">
+                <h1 class="hero-title">About Taj Hotels</h1>
+                <p class="hero-subtitle">A legacy of excellence in hospitality</p>
+            </div>
+        </section>
+        
+        <section class="about-section">
+            <h2 class="about-title">A Feeling Called Tajness</h2>
+            <div class="about-content">
+                <p>For over a century, Taj Hotels has been synonymous with impeccable service and unparalleled hospitality. Our story began in 1903 with the opening of the iconic Taj Mahal Palace in Mumbai, and today we operate over 100 hotels across the globe.</p>
+                <p>What sets us apart is our unique ability to combine warm Indian hospitality with world-class service, creating unforgettable experiences for our guests. We call this unique feeling "Tajness" - a commitment to excellence that is felt in every interaction.</p>
+                <p>As we look to the future, we remain committed to our founding principles while continuously innovating to meet the evolving needs of today's discerning traveler.</p>
+            </div>
+            
+            <h2 class="section-title">Our Legacy</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1903</div>
+                        <p>The Taj Mahal Palace in Mumbai opens its doors, becoming India's first luxury hotel.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1974</div>
+                        <p>Taj expands internationally with the opening of Taj Sheba Hotel in Yemen.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2000s</div>
+                        <p>Rapid expansion with properties opening in key international destinations.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <p>Taj Hotels celebrates 120 years of exceptional hospitality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>QUICK LINKS</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Gift Vouchers</a></li>
+                    <li><a href="#" class="footer-link">Taj Magazine</a></li>
+                    <li><a href="#" class="footer-link">Careers</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                    <li><a href="#" class="footer-link">Sitemap</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>LEGAL</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Terms of Use</a></li>
+                    <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link">Cookie Policy</a></li>
+                    <li><a href="#" class="footer-link">Accessibility</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>CONNECT WITH US</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                
+                <h4>NEWSLETTER</h4>
+                <p>Subscribe to our newsletter for exclusive offers</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-btn"><i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+            
+            <div class="footer-column">
+                <h4>CONTACT</h4>
+                <ul class="footer-links">
+                    <li class="footer-link">Reservations: +1 800 111 825</li>
+                    <li class="footer-link">Customer Care: +1 800 104 825</li>
+                    <li class="footer-link">Email: contact@tajhotels.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <ul class="footer-bottom-links">
+                <li><a href="#" class="footer-bottom-link">Accessibility</a></li>
+                <li><a href="#" class="footer-bottom-link">Terms of Use</a></li>
+                <li><a href="#" class="footer-bottom-link">Privacy</a></li>
+                <li><a href="#" class="footer-bottom-link">Contact</a></li>
+            </ul>
+            <p class="copyright">© 2023 The Indian Hotels Company Limited. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Search Modal -->
+    <div class="modal" id="search-modal">
+        <i class="fas fa-times modal-close" id="search-close"></i>
+        <h3 class="modal-title">Search</h3>
+        <form>
+            <div class="form-group">
+                <input type="text" class="form-input" placeholder="Search for hotels, destinations, offers...">
+            </div>
+            <button type="submit" class="form-submit">SEARCH</button>
+        </form>
+    </div>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <i class="fas fa-times modal-close" id="login-close"></i>
+        <h3 class="modal-title">Login to NeuPass</h3>
+        <form>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="Your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" placeholder="Your password">
+            </div>
+            <button type="submit" class="form-submit">LOGIN</button>
+        </form>
+        <p style="text-align: center; margin-top: 20px;">Don't have an account? <a href="#" style="color: var(--gold);">Join Now</a></p>
+    </div>
+
+    <script>
+        // DOM Elements
+        const header = document.querySelector('header');
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileNavClose = document.getElementById('mobile-nav-close');
+        const overlay = document.getElementById('overlay');
+        const searchToggle = document.getElementById('search-toggle');
+        const searchModal = document.getElementById('search-modal');
+        const searchClose = document.getElementById('search-close');
+        const loginToggle = document.getElementById('login-toggle');
+        const loginModal = document.getElementById('login-modal');
+        const loginClose = document.getElementById('login-close');
+        const submenuToggles = document.querySelectorAll('.mobile-submenu-toggle');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        // Function to switch pages
+        function switchPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile nav if open
+            mobileNav.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Set up event listeners for navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                switchPage(pageId);
+            });
+        });
+        
+        // Mobile Navigation Toggle
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        mobileNavClose.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+        
+        overlay.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            overlay.classList.remove('open');
+            searchModal.classList.remove('open');
+            loginModal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Search Modal Toggle
+        searchToggle.addEventListener('click', () => {
+            searchModal.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        searchClose.addEventListener('click', () => {
+            searchModal.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Login Modal Toggle
+        loginToggle.addEventListener('click', () => {
+            loginModal.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        loginClose.addEventListener('click', () => {
+            loginModal.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Mobile Submenu Toggle
+        submenuToggles.forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                const submenu = e.target.previousElementSibling;
+                submenu.classList.toggle('open');
+                
+                if (submenu.classList.contains('open')) {
+                    e.target.classList.remove('fa-chevron-down');
+                    e.target.classList.add('fa-chevron-up');
+                } else {
+                    e.target.classList.remove('fa-chevron-up');
+                    e.target.classList.add('fa-chevron-down');
+                }
+            });
+        });
+        
+        // Initialize page with home active
+        switchPage('home');
+    </script>
+</body>
+</html>
